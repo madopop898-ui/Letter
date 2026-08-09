@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Yours ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden;
+  display:flex; align-items:center; justify-content:center;
+  font-family:Georgia,serif;
+  background:radial-gradient(circle at top,#5c1730,#1b0710 70%);
+  color:#3b1821;
+}
+.heart{position:fixed;bottom:-30px;font-size:20px;animation:float 8s linear infinite;opacity:.65}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.scene{width:min(92vw,520px);text-align:center;position:relative;z-index:2}
+h1{color:#fff;font-size:clamp(28px,7vw,45px);margin-bottom:8px}
+.subtitle{color:#f8cbd8;margin-bottom:28px}
+.envelope{
+  position:relative;width:100%;height:300px;cursor:pointer;perspective:1000px;
+  filter:drop-shadow(0 18px 20px #0008);
+}
+.base{
+  position:absolute;inset:35px 0 0;background:#f5d6bd;border-radius:10px;
+}
+.flap{
+  position:absolute;top:35px;left:0;width:100%;height:170px;
+  background:#eabda7;clip-path:polygon(0 0,100% 0,50% 72%);
+  transform-origin:top;transition:1s ease;z-index:4;
+}
+.left,.right{
+  position:absolute;top:35px;width:50%;height:265px;background:#f0cbb5;z-index:3;
+}
+.left{left:0;clip-path:polygon(0 0,100% 50%,0 100%)}
+.right{right:0;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.seal{
+  position:absolute;top:142px;left:50%;transform:translateX(-50%);
+  width:58px;height:58px;border-radius:50%;background:#9b2142;color:white;
+  display:flex;align-items:center;justify-content:center;font-size:28px;z-index:6;
+  transition:.7s;
+}
+.paper{
+  position:absolute;left:5%;top:45px;width:90%;height:235px;
+  background:#fffaf3;border-radius:7px;padding:25px 20px;z-index:2;
+  overflow:auto;text-align:left;opacity:0;transform:translateY(20px);
+  transition:1s;
+}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0;transform:translateX(-50%) scale(.3)}
+.open .paper{opacity:1;transform:translateY(-85px);height:470px;z-index:5}
+.paper h2{text-align:center;color:#9b2142;margin-top:0}
+.paper p{font-size:16px;line-height:1.75;margin:14px 0}
+.signature{text-align:right;font-style:italic;font-size:19px;color:#9b2142}
+.hint{color:#f8cbd8;margin-top:20px}
+button{border:0;background:#9b2142;color:white;padding:12px 24px;border-radius:25px;font-size:15px;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<div class="scene">
+  <h1>A Letter From My Heart ❤️</h1>
+  <div class="subtitle">There are some things I need you to know...</div>
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="base"></div>
+    <div class="left"></div><div class="right"></div>
+    <div class="flap"></div>
+    <div class="seal">♥</div>
+    <div class="paper">
+      <h2>I'm Sorry, My Shahodty ❤️</h2>
+      <p>My love, I know that sometimes words are never enough to explain how sorry I am. If I hurt you, disappointed you, or made you feel that you were not loved the way you deserve, please forgive me. That was never what I wanted.</p>
+      <p>You mean more to me than I can ever put into words. You are not just someone I love; you are a part of my heart, a part of my life, and a part of every dream I have for the future.</p>
+      <p>I am sorry for every moment when I made you sad, for every word I should have chosen differently, and for every time I failed to show you just how precious you are to me. I wish I could go back and change those moments, but all I can do is learn from them and love you better from now on.</p>
+      <p>I want you to know that my love for you is not temporary. It is not something that disappears when life gets difficult. I will keep choosing you, through the good days and the difficult ones, through laughter and tears, through every chapter that life gives us.</p>
+      <p>I want to grow with you, laugh with you, protect your heart, celebrate your happiness, and stand beside you whenever you need me. I want to be the person who reminds you, every single day, that you are loved.</p>
+      <p>And if you ever wonder how long I will love you, the answer is simple: <strong>until the very end of my life.</strong> As long as my heart beats, there will always be a place in it that belongs only to you.</p>
+      <p>No matter how many years pass, no matter how much life changes around us, I will always look at you and remember why my heart chose you in the first place.</p>
+      <p>I am truly sorry. And more than anything, I love you. Today, tomorrow, and every day after that.</p>
+      <p class="signature">Your Mohamed,<br>Forever and always ❤️</p>
+    </div>
+  </div>
+  <div class="hint">Tap the envelope to open my heart 💌</div>
+  <button onclick="openLetter()">Open the letter ❤️</button>
+</div>
+
+<script>
+function openLetter(){
+  document.getElementById('envelope').classList.add('open');
+  document.querySelector('.hint').textContent='My heart will always belong to you ❤️';
+}
+for(let i=0;i<18;i++){
+  const h=document.createElement('div'); h.className='heart'; h.textContent=['❤️','💗','💕','♥'][i%4];
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDelay=Math.random()*8+'s';
+  h.style.fontSize=(14+Math.random()*20)+'px';
+  document.getElementById('hearts').appendChild(h);
+}
+</script>
+</body>
+</html>
